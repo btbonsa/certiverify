@@ -56,53 +56,51 @@
 }
 
 /*
-  CertiVerify palette: forest green.
-  Core greens: #5C7057 (primary), #89A482, #ACC5A6, #D1EDD3.
-  Primary (#5C7057) is used for buttons, logo, focus ring and the header strip.
-  White text on primary is about 5.4:1, which passes accessibility contrast.
+  CertiVerify palette: monochrome black & white (zinc).
+  Primary is near-black in light mode and white in dark mode.
   --brass is used only for decoration (the certificate seal and its thin border).
   Never use it as text: it is about 3.2:1 on white.
 */
 :root {
-  --background: #F7FAF7;
-  --foreground: #1F2A1E;
+  --background: #FAFAFA;
+  --foreground: #09090B;
   --card: #FFFFFF;
-  --card-foreground: #1F2A1E;
+  --card-foreground: #09090B;
   --popover: #FFFFFF;
-  --popover-foreground: #1F2A1E;
-  --primary: #5C7057;
-  --primary-foreground: #FFFFFF;
-  --secondary: #E6EFE5;
-  --secondary-foreground: #1F2A1E;
-  --muted: #EDF4EC;
-  --muted-foreground: #5B685A;
-  --accent: #D1EDD3;
-  --accent-foreground: #25301F;
+  --popover-foreground: #09090B;
+  --primary: #09090B;
+  --primary-foreground: #FAFAFA;
+  --secondary: #F4F4F5;
+  --secondary-foreground: #09090B;
+  --muted: #F4F4F5;
+  --muted-foreground: #52525B;
+  --accent: #E4E4E7;
+  --accent-foreground: #09090B;
   --destructive: #B91C1C;
   --destructive-foreground: #FFFFFF;
-  --border: #DBE5DA;
-  --input: #C3D3C1;
-  --ring: #5C7057;
+  --border: #E4E4E7;
+  --input: #D4D4D8;
+  --ring: #09090B;
   --brass: #B8892B;
   --success: #2F7D41;
   --success-foreground: #FFFFFF;
   --warning: #F59E0B;
   --warning-foreground: #7A4F00;
   --error: #B91C1C;
-  --chart-1: #5C7057;
-  --chart-2: #89A482;
-  --chart-3: #B8892B;
-  --chart-4: #2F7D41;
-  --chart-5: #B91C1C;
+  --chart-1: #09090B;
+  --chart-2: #52525B;
+  --chart-3: #A1A1AA;
+  --chart-4: #D4D4D8;
+  --chart-5: #71717A;
   --radius: 0.5rem;
-  --sidebar: #FBFDFB;
-  --sidebar-foreground: #1F2A1E;
-  --sidebar-primary: #5C7057;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E6EFE5;
-  --sidebar-accent-foreground: #1F2A1E;
-  --sidebar-border: #DBE5DA;
-  --sidebar-ring: #5C7057;
+  --sidebar: #FAFAFA;
+  --sidebar-foreground: #09090B;
+  --sidebar-primary: #09090B;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #F4F4F5;
+  --sidebar-accent-foreground: #09090B;
+  --sidebar-border: #E4E4E7;
+  --sidebar-ring: #09090B;
 }
 
 .dark {
@@ -112,8 +110,8 @@
   --card-foreground: #F4F4F5;
   --popover: #141415;
   --popover-foreground: #F4F4F5;
-  --primary: #ACC5A6;
-  --primary-foreground: #0A0A0B;
+  --primary: #FAFAFA;
+  --primary-foreground: #09090B;
   --secondary: #1C1C1F;
   --secondary-foreground: #F4F4F5;
   --muted: #1C1C1F;
@@ -123,26 +121,26 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: #27272A;
   --input: #3A3A3F;
-  --ring: #89A482;
+  --ring: #FAFAFA;
   --brass: #D2A441;
   --success: #4ADE80;
   --success-foreground: #0A0A0B;
   --warning: #FBBF24;
   --warning-foreground: #FCD34D;
   --error: #F87171;
-  --chart-1: #ACC5A6;
-  --chart-2: #89A482;
-  --chart-3: #D2A441;
-  --chart-4: #4ADE80;
-  --chart-5: #F87171;
+  --chart-1: #FAFAFA;
+  --chart-2: #A1A1AA;
+  --chart-3: #71717A;
+  --chart-4: #3F3F46;
+  --chart-5: #27272A;
   --sidebar: #09090A;
   --sidebar-foreground: #F4F4F5;
-  --sidebar-primary: #ACC5A6;
-  --sidebar-primary-foreground: #0A0A0B;
+  --sidebar-primary: #FAFAFA;
+  --sidebar-primary-foreground: #09090B;
   --sidebar-accent: #1C1C1F;
   --sidebar-accent-foreground: #F4F4F5;
   --sidebar-border: #27272A;
-  --sidebar-ring: #89A482;
+  --sidebar-ring: #FAFAFA;
 }
 
 @layer base {
@@ -169,6 +167,19 @@
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Landing page: slow drift on the how-it-works video */
+@keyframes cv-drift {
+  0% { transform: scale(1.02) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-1%, -1%); }
+  100% { transform: scale(1.02) translate(0, 0); }
+}
+
 @layer components {
   /* Fine crossed lines, like the pattern printed on security paper */
   .security-paper {
@@ -182,6 +193,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .cv-seal {
       animation: cv-stamp 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 450ms both;
+    }
+
+    .cv-video-drift {
+      animation: cv-drift 18s ease-in-out infinite;
     }
   }
 }

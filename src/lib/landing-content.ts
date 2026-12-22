@@ -30,18 +30,18 @@ export const results = [
     icon: QrCode,
     title: "Printed with a QR code",
     description: `Every ${organization.name} certificate has a unique code and a QR code printed on it. Scan it with a phone camera to check it.`,
-    tone: "bg-primary/10 text-primary",
+    tone: "text-primary-foreground/80",
   },
   {
     icon: CheckCircle2,
     title: "Valid",
     description: "The certificate is genuine. You'll see the recipient, the course, and the date it was issued.",
-    tone: "bg-success/10 text-success",
+    tone: "text-primary-foreground/80",
   },
   {
     icon: Ban,
     title: "Not valid",
     description: `${organization.name} has withdrawn the certificate, or no certificate matches the code. Don't accept it, and contact us if you think it's a mistake.`,
-    tone: "bg-destructive/10 text-destructive",
+    tone: "text-primary-foreground/80",
   },
 ];

@@ -1,77 +1,98 @@
-
-import { QrCode } from "lucide-react";
-import { Monogram } from "@/components/monogram";
+import { BrainCog, QrCode } from "lucide-react";
 import { organization } from "@/lib/organization";
 
 const sample = {
-  recipient: "Abebe Kebede",
-  course: "Advanced Web Development",
-  number: "CERT-2024-001",
+  recipient: "Demisu Lema",
+  course: "Cinematography",
+  number: "LOGOS-2026-A33437D9",
+  completed: "2026-11-16",
+  issued: "2026-11-16",
 };
+
+const details = [
+  { label: "CERTIFICATE NO.", value: sample.number, x: 100, anchor: "start" },
+  { label: "COMPLETION DATE", value: sample.completed, x: 425, anchor: "middle" },
+  { label: "ISSUE DATE", value: sample.issued, x: 609, anchor: "middle" },
+] as const;
 
 export function CertificatePreview() {
   return (
-    <div
-      role="img"
-      aria-label="Example certificate with a QR code and a verified badge"
-      className="group relative mx-auto w-full max-w-[540px] px-2 pb-10 sm:px-4 sm:pb-14"
-    >
-      {/* Certificate outer frame */}
-      <div className="aspect-[1.42/1] w-full rounded-xl border border-border bg-green-900/20 p-1.5 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-md sm:rounded-2xl sm:p-2">
-        {/* Certificate inner content */}
-        <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-lg border border-brass/50 bg-yellow-100/30 px-3 py-3 text-center sm:rounded-xl sm:px-6 sm:py-5 md:px-8">
+    <div className="w-full overflow-hidden rounded-3xl">
+      <svg
+        viewBox="0 0 1034 610"
+        role="img"
+        aria-label={`Example certificate of completion for ${sample.course}`}
+        className="block h-auto w-full"
+        fontFamily="Helvetica, Arial, sans-serif"
+        textAnchor="middle"
+      >
+        <rect width="1034" height="610" fill="#e0ccb5" />
 
-          {/* Decorative corners */}
-          <div className="pointer-events-none absolute inset-2 rounded-md border border-brass/15 sm:inset-3" />
+        {/* Corner bands */}
+        <polygon points="0,35 58,0 151,0 0,91" fill="#6c9ed0" />
+        <polygon points="0,0 58,0 0,35" fill="#5cacd2" />
+        <polygon points="889,610 1034,524 1034,575 975,610" fill="#6c9ed0" />
+        <polygon points="975,610 1034,575 1034,610" fill="#5cacd2" />
 
-          {/* Organization */}
-          <div className="relative flex items-center justify-center gap-1.5 sm:gap-2">
-            <Monogram className="size-5 text-xs sm:size-7 sm:text-sm" />
-            <p className="max-w-[75%] truncate text-[10px] font-bold tracking-tight sm:text-sm">
-              {organization.name}
-            </p>
-          </div>
+        {/* Side lines */}
+        <path d="M26 0V610M1008 0V610" stroke="#6c9ed0" strokeWidth="3" />
+        <path d="M36 0V610M998 0V610" stroke="#b9ab9b" strokeWidth="1.5" />
 
-          {/* Certificate heading */}
-          <p className="relative mt-2 text-[8px] font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:mt-3 sm:text-[11px] sm:tracking-[0.25em]">
-            Certificate of Completion
-          </p>
+        {/* Logo */}
+        <circle cx="517" cy="32" r="33" fill="#68a5ee" />
+        <BrainCog x={495} y={10} width={44} height={44} color="#f3dfb4" strokeWidth={1.25} />
 
-          {/* Recipient introduction */}
-          <p className="relative mt-2 text-[9px] text-muted-foreground sm:mt-3 sm:text-xs">
-            This certifies that
-          </p>
+        {/* Heading */}
+        <text x="517" y="103" fontSize="32" fontWeight="700" letterSpacing="3" fill="#7060e8">
+          {organization.name.toUpperCase()}
+        </text>
+        <text x="517" y="137" fontSize="18" fontWeight="700" letterSpacing="3" fill="#d86c30">
+          CERTIFICATE OF COMPLETION
+        </text>
+        <path d="M431 158H505M529 158H603" stroke="#d86c30" strokeWidth="1.5" />
+        <path d="M517 153l5 5-5 5-5-5z" fill="#d86c30" />
 
-          {/* Recipient name */}
-          <p className="relative mt-1 w-full max-w-full truncate border-b border-border px-2 pb-1 font-serif text-base font-medium italic sm:mt-2 sm:pb-2 sm:text-2xl md:text-3xl">
-            {sample.recipient}
-          </p>
+        {/* Recipient */}
+        <text x="517" y="199" fontSize="16" fontStyle="italic" fill="#675a5e">
+          This certificate is proudly presented to
+        </text>
+        <text x="517" y="247" fontSize="40" fontWeight="700" fill="#35282f">
+          {sample.recipient}
+        </text>
+        <path d="M273 275H762" stroke="#b9a892" strokeWidth="1.5" />
 
-          {/* Course description */}
-          <p className="relative mt-2 text-[9px] text-muted-foreground sm:mt-3 sm:text-xs">
-            has successfully completed
-          </p>
+        {/* Program */}
+        <text x="517" y="307" fontSize="16" fontStyle="italic" fill="#675a5e">
+          for successfully completing the program
+        </text>
+        <text x="517" y="345" fontSize="24" fontWeight="700" fill="#7060e8">
+          {sample.course}
+        </text>
 
-          {/* Course name */}
-          <p className="relative mt-1 max-w-full px-2 font-serif text-xs font-semibold sm:mt-2 sm:text-base md:text-lg">
-            {sample.course}
-          </p>
+        {/* Details */}
+        {details.map((item) => (
+          <g key={item.label} textAnchor={item.anchor}>
+            <text x={item.x} y="480" fontSize="10" fontWeight="700" letterSpacing="1" fill="#958783">
+              {item.label}
+            </text>
+            <text x={item.x} y="499" fontSize="14" fontWeight="700" fill="#35282f">
+              {item.value}
+            </text>
+          </g>
+        ))}
 
-          {/* Certificate metadata */}
-          <div className="relative mt-auto flex w-full items-end justify-between gap-2 pt-3 text-left sm:pt-5">
-            <div className="min-w-0">
-              <p className="text-[8px] text-muted-foreground sm:text-[10px]">
-                Certificate No.
-              </p>
-              <p className="mt-0.5 truncate font-mono text-[9px] font-medium text-foreground sm:text-xs">
-                {sample.number}
-              </p>
-            </div>
+        <text x="100" y="535" fontSize="11" textAnchor="start" fill="#7d706e">
+          Scan the QR code to view the student portfolio.
+        </text>
 
-            <QrCode className="size-5 shrink-0 text-foreground transition-transform duration-300 group-hover:scale-110 sm:size-8" />
-          </div>
-        </div>
-      </div>
+        {/* QR code (decorative) */}
+        <rect x="833" y="453" width="108" height="108" fill="none" stroke="#b9a892" />
+        <QrCode x={839} y={459} width={96} height={96} color="#000" strokeWidth={2} />
+
+        <text x="517" y="605" fontSize="11" letterSpacing="1" fill="#958783">
+          Official certificate
+        </text>
+      </svg>
     </div>
   );
 }

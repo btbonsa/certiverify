@@ -21,7 +21,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Monogram } from "@/components/monogram";
 import { verificationApi } from "@/features/verification/api";
 import { ApiError } from "@/lib/api-client";
-import { brass, organization } from "@/lib/organization";
+import { organization } from "@/lib/organization";
 import type { CertificateVerification } from "@/types/certificate";
 
 type VerificationState = "loading" | "valid" | "revoked" | "not_found" | "error";
@@ -40,55 +40,57 @@ function CertificateRecord({ data, revoked }: { data: CertificateVerification; r
   const { certificate, recipient } = data;
 
   return (
-    <div className="relative rounded-2xl border border-border bg-card p-2.5 shadow-xl shadow-foreground/5">
+    <div className="relative rounded-2xl border border-primary-foreground/10 bg-primary p-2.5 text-primary-foreground shadow-xl">
       <div
         className="relative rounded-xl border px-6 pb-14 pt-8 text-center sm:px-10"
-        style={{ borderColor: `color-mix(in srgb, ${revoked ? "var(--destructive)" : brass} 45%, transparent)` }}
+        style={{ borderColor: "color-mix(in srgb, var(--primary-foreground) 40%, transparent)" }}
       >
         <div className="flex items-center justify-center gap-2.5">
           <Monogram className="size-8 text-xs" />
           <p className="text-sm font-semibold tracking-tight">{organization.name}</p>
         </div>
 
-        <p className="mt-6 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.22em] text-primary-foreground/60">
           {certificate.title}
         </p>
-        <p className="mt-6 text-sm text-muted-foreground">This certifies that</p>
+        <p className="mt-6 text-sm text-primary-foreground/60">This certifies that</p>
         <p
-          className={`mt-2 border-b border-border pb-4 font-serif text-4xl font-medium italic sm:text-5xl ${
-            revoked ? "text-muted-foreground line-through decoration-destructive/60" : ""
+          className={`mt-2 border-b border-primary-foreground/25 pb-4 font-serif text-4xl font-medium italic sm:text-5xl ${
+            revoked ? "text-primary-foreground/50 line-through decoration-primary-foreground/60" : ""
           }`}
         >
           {recipient.full_name}
         </p>
 
         {certificate.description && (
-          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-primary-foreground/60">
             {certificate.description}
           </p>
         )}
 
         <dl className="mt-8 grid gap-5 text-left sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Certificate no.</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">Certificate no.</dt>
             <dd className="mt-1.5 break-all font-mono text-sm">{certificate.certificate_number}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Issued on</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">Issued on</dt>
             <dd className="mt-1.5 text-sm font-medium">{formatDate(certificate.issue_date)}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">Status</dt>
             <dd className="mt-1.5">
-              <StatusBadge status={revoked ? "revoked" : "valid"} />
+              <StatusBadge
+                status={revoked ? "revoked" : "valid"}
+                className="border-primary-foreground/25 bg-primary-foreground/10 text-primary-foreground"
+              />
             </dd>
           </div>
         </dl>
 
         {!revoked && (
           <span
-            className="cv-seal absolute -bottom-7 left-1/2 flex size-[76px] -translate-x-1/2 -rotate-12 items-center justify-center rounded-full border-4 border-card text-white shadow-lg"
-            style={{ backgroundColor: brass }}
+            className="cv-seal absolute -bottom-7 left-1/2 flex size-[76px] -translate-x-1/2 -rotate-12 items-center justify-center rounded-full border-4 border-primary bg-primary-foreground text-primary shadow-lg"
             aria-hidden="true"
           >
             <BadgeCheck className="size-9" />
@@ -183,9 +185,9 @@ export default function VerifyPage() {
           <div className="space-y-8">
             <div
               role="status"
-              className="flex items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-muted/50 p-5"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <BadgeCheck className="size-7" aria-hidden="true" />
               </span>
               <div>
@@ -216,9 +218,9 @@ export default function VerifyPage() {
           <div className="space-y-8">
             <div
               role="alert"
-              className="flex items-center gap-4 rounded-2xl border border-destructive/30 bg-destructive/5 p-5"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-muted/50 p-5"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-destructive text-white">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <Ban className="size-6" aria-hidden="true" />
               </span>
               <div>
@@ -247,7 +249,7 @@ export default function VerifyPage() {
       case "not_found":
         return (
           <div role="alert" className="mx-auto flex max-w-lg flex-col items-center py-16 text-center">
-            <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+            <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-muted text-foreground">
               <SearchX className="size-7" aria-hidden="true" />
             </span>
             <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">Certificate not found</h1>

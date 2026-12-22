@@ -8,8 +8,8 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const variants = {
-    valid: "border-emerald-600/15 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    revoked: "border-rose-600/15 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    valid: "border-foreground/20 bg-foreground/5 text-foreground",
+    revoked: "border-foreground/40 bg-foreground/10 text-foreground",
     unknown: "border-border bg-muted text-muted-foreground",
   };
 
